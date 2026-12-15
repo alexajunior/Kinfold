@@ -1,5 +1,6 @@
 import { Camera, Mail, MessageCircle, Inbox, Landmark, Smartphone } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
+import { ConnectedSources } from "./ConnectedSources"
 
 export function SourcesSection() {
   return (
@@ -75,6 +76,7 @@ export function SourcesSection() {
           </ul>
         </div>
       </div>
+      <ConnectedSources />
     </section>
   )
 }

@@ -46,7 +46,7 @@ export function CurrencyPicker({ value, onChange, label, align = "left" }: Props
   }
 
   return (
-    <div ref={rootRef} className="relative" data-oid="8a6ff24a4a" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:button|expression:dfcfe8536a00">
+    <div ref={rootRef} className="relative" data-oid="8a6ff24a4a" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:button|expression:8ac4ffed3c0f">
       <button
         type="button"
         aria-haspopup="listbox"

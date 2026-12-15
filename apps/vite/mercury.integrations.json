@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "capabilities": [
+    "profile.read",
+    "calendar.read",
+    "mail.read"
+  ]
+}
