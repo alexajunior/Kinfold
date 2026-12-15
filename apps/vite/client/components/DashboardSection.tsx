@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react"
 import { AlertTriangle, CalendarClock, CheckCircle2, Mail, MessageCircle, Smartphone, Sparkles } from "lucide-react"
+import { CurrencyPicker } from "./CurrencyPicker"
+import { convert, formatMoney } from "../lib/currencies"
 
 type Household = "all" | "toronto" | "delhi" | "manila"
 type Source = "Gmail" | "WhatsApp" | "SMS"
@@ -17,8 +19,6 @@ type Bill = {
   paid?: boolean
 }
 
-const FX: Record<Bill["currency"], number> = { CAD: 1, INR: 0.0164, PHP: 0.0237 }
-const SYMBOL: Record<Bill["currency"], string> = { CAD: "$", INR: "₹", PHP: "₱" }
 
 const BILLS: Bill[] = [
   { id: "amex", payee: "Amex Platinum", detail: "Credit card · minimum $1,240", household: "toronto", currency: "CAD", amount: 1240, due: "Dec 16", daysLeft: 1, source: "Gmail" },
@@ -35,18 +35,19 @@ const BILLS: Bill[] = [
 
 const sourceIcon = { Gmail: Mail, WhatsApp: MessageCircle, SMS: Smartphone }
 
-function money(value: number, currency: Bill["currency"]) {
-  return `${SYMBOL[currency]}${value.toLocaleString("en-US", { maximumFractionDigits: currency === "CAD" ? 2 : 0, minimumFractionDigits: currency === "CAD" ? 2 : 0 })}`
+function money(value: number, currency: string) {
+  return formatMoney(value, currency)
 }
 
 export function DashboardSection() {
   const [household, setHousehold] = useState<Household>("all")
   const [inHome, setInHome] = useState(false)
+  const [home, setHome] = useState("CAD")
   const [paid, setPaid] = useState<Set<string>>(() => new Set(BILLS.filter((b) => b.paid).map((b) => b.id)))
 
   const visible = useMemo(() => BILLS.filter((b) => household === "all" || b.household === household), [household])
   const outstanding = visible.filter((b) => !paid.has(b.id))
-  const totalCad = outstanding.reduce((sum, b) => sum + b.amount * FX[b.currency], 0)
+  const totalCad = outstanding.reduce((sum, b) => sum + convert(b.amount, b.currency, home), 0)
   const urgent = outstanding.filter((b) => b.daysLeft <= 7)
   const paidCount = visible.filter((b) => paid.has(b.id)).length
 
@@ -76,19 +77,23 @@ export function DashboardSection() {
             <button type="button" role="tab" aria-selected={household === "delhi"} onClick={() => setHousehold("delhi")} className="rounded-full px-ds-md py-ds-sm type-label text-muted-foreground hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm" data-oid="55949af431">Delhi · Kids & Nani</button>
             <button type="button" role="tab" aria-selected={household === "manila"} onClick={() => setHousehold("manila")} className="rounded-full px-ds-md py-ds-sm type-label text-muted-foreground hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm" data-oid="6158927b2d">Manila · Mum</button>
           </div>
+          <div className="flex items-center gap-ds-sm" data-oid="0fa00539ab">
+          <span className="type-label text-muted-foreground" data-oid="861e041db2">Home currency</span>
+          <CurrencyPicker value={home} onChange={setHome} label="Home currency" align="right" />
           <label className="flex cursor-pointer items-center gap-ds-sm type-label text-muted-foreground" data-oid="1fbd67145d">
-            <span data-oid="33a63de25c">Show in CAD</span>
+            <span data-oid="33a63de25c">Convert bills</span>
             <button type="button" role="switch" aria-checked={inHome} onClick={() => setInHome((v) => !v)} className="relative h-7 w-12 rounded-full bg-input transition-colors aria-checked:bg-primary" data-oid="6aa466aebd">
               <span className={`absolute top-1 h-5 w-5 rounded-full bg-primary-foreground shadow transition-all ${inHome ? "left-6" : "left-1"}`} data-oid="0e7fd022b5" data-oid-classname-dynamic="true" />
             </button>
           </label>
+          </div>
         </div>
 
         <div className="mt-ds-xl grid gap-ds-md md:grid-cols-3" data-oid="f18972b8c6">
           <div className="rounded-lg border border-border bg-secondary p-ds-lg" data-oid="76883d66e8">
             <p className="type-caption uppercase text-muted-foreground" data-oid="f670498977">Outstanding</p>
-            <p className="mt-ds-sm font-display text-[40px] font-extrabold leading-none tracking-[-0.035em] text-foreground" data-oid="99a6627d7b">{money(totalCad, "CAD")}</p>
-            <p className="mt-ds-sm type-caption text-muted-foreground" data-oid="edd9b41303" data-oid-text-editable="false" data-oid-text-source="expression:8d43a3b3f50b|text">{outstanding.length} bills, converted to CAD at today's rate</p>
+            <p className="mt-ds-sm font-display text-[40px] font-extrabold leading-none tracking-[-0.035em] text-foreground" data-oid="99a6627d7b">{money(totalCad, home)}</p>
+            <p className="mt-ds-sm type-caption text-muted-foreground" data-oid="edd9b41303">{`${outstanding.length} bills, converted to ${home} at today's rate`}</p>
           </div>
           <div className="rounded-lg border border-border bg-secondary p-ds-lg" data-oid="f6a408c12b">
             <p className="type-caption uppercase text-muted-foreground" data-oid="4f7994db6d">Due within 7 days</p>
@@ -107,7 +112,7 @@ export function DashboardSection() {
             {visible.map((bill, index) => {
               const Icon = sourceIcon[bill.source]
               const isPaid = paid.has(bill.id)
-              const shown = inHome ? money(bill.amount * FX[bill.currency], "CAD") : money(bill.amount, bill.currency)
+              const shown = inHome ? money(convert(bill.amount, bill.currency, home), home) : money(bill.amount, bill.currency)
               return (
                 <li key={bill.id} data-index={index} data-paid={isPaid} className="group flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md transition-colors data-[paid=true]:bg-accent/60" data-oid="da621a5946" data-oid-shared="true" data-oid-instance-targetable="true">
                   <span className="flex h-11 w-20 shrink-0 items-center justify-center rounded-md bg-muted type-caption font-medium text-muted-foreground group-data-[paid=true]:bg-accent group-data-[paid=true]:text-accent-foreground" data-oid="88e839b7d5" data-oid-shared="true" data-oid-instance-targetable="true">{bill.currency}</span>

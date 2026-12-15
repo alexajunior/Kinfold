@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { ArrowDown, BadgeCheck, Landmark } from "lucide-react"
-
-const RATES = { INR: 60.98, PHP: 42.19, GBP: 0.55 }
-const SYMBOLS = { INR: "₹", PHP: "₱", GBP: "£" }
-type Cur = keyof typeof RATES
+import { CurrencyPicker } from "./CurrencyPicker"
+import { CURRENCIES, convert, formatMoney, rateLabel } from "../lib/currencies"
 
 export function PayLocalSection() {
-  const [cur, setCur] = useState<Cur>("INR")
+  const [cur, setCur] = useState("INR")
+  const [from, setFrom] = useState("CAD")
   const [cad, setCad] = useState(800)
-  const received = Math.round(cad * RATES[cur] * 100) / 100
+  const received = convert(cad, from, cur)
+  const sendLabel = `You send (${from})`
 
   return (
     <section id="pay" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="d4dfa80b67" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -25,23 +25,33 @@ export function PayLocalSection() {
         </div>
 
         <div className="lg:col-span-6" data-oid="837b20bae8">
-          <div className="mx-auto max-w-md rounded-xl border border-border bg-background/70 p-ds-lg shadow-xl shadow-primary/10 backdrop-blur-xl" data-oid="4150b73a24">
+          <div className="relative mx-auto max-w-md rounded-xl border border-border bg-background/70 p-ds-lg shadow-xl shadow-primary/10 backdrop-blur-xl" data-oid="4150b73a24">
             <p className="type-label text-muted-foreground" data-oid="8fcd71409f">Paying Delhi Public School</p>
             <div className="mt-ds-md ds-field" data-oid="33fecb74c6">
-              <label htmlFor="send" className="ds-field-label" data-oid="27a065cf9b">You send (CAD)</label>
-              <input id="send" type="number" min={0} value={cad} onChange={(e) => setCad(Number(e.target.value) || 0)} className="ds-input font-display text-[28px] font-extrabold" data-oid="f81d78ee78" />
+              <label htmlFor="send" className="ds-field-label" data-oid="27a065cf9b">{sendLabel}</label>
+              <div className="flex items-center gap-ds-sm" data-oid="f81d78ee78">
+                <input id="send" type="number" min={0} value={cad} onChange={(e) => setCad(Number(e.target.value) || 0)} className="ds-input min-w-0 flex-1 font-display text-[28px] font-extrabold" data-oid="721780ce2b" />
+                <CurrencyPicker value={from} onChange={setFrom} label="Currency you send" align="right" />
+              </div>
             </div>
             <div className="my-ds-md flex justify-center" data-oid="07b81df41b">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground" data-oid="15a52da986"><ArrowDown className="h-4 w-4" data-oid="f439f84410" /></span>
             </div>
             <div className="rounded-lg border border-border bg-accent p-ds-md" data-oid="c67a1a6196">
-              <p className="type-caption uppercase text-accent-foreground" data-oid="f755dbbca8">They receive</p>
-              <output className="mt-ds-xs block font-display text-[34px] font-extrabold tracking-[-0.03em] text-accent-foreground" data-oid="efedc99bbf" data-oid-text-editable="false" data-oid-text-source="expression:d7adc4875fff|expression:8cab434e790c">{SYMBOLS[cur]}{received.toLocaleString("en-US")}</output>
+              <div className="flex items-center justify-between gap-ds-sm" data-oid="08e85b0bf5">
+                <p className="type-caption uppercase text-accent-foreground" data-oid="f755dbbca8">They receive</p>
+                <CurrencyPicker value={cur} onChange={setCur} label="Currency they receive" align="right" />
+              </div>
+              <output className="mt-ds-xs block font-display text-[34px] font-extrabold tabular-nums tracking-[-0.03em] text-accent-foreground" data-oid="efedc99bbf">{formatMoney(received, cur)}</output>
+              <p className="mt-ds-xs type-caption text-accent-foreground" data-oid="2bf016ae19">{rateLabel(from, cur)}</p>
             </div>
-            <div className="mt-ds-md flex gap-ds-xs rounded-full bg-muted p-ds-xs" data-oid="1389a84c4c">
+            <p className="mt-ds-md type-caption text-muted-foreground" data-oid="2c23f8a3ac">{`Popular · ${CURRENCIES.length} currencies available`}</p>
+            <div className="mt-ds-xs flex gap-ds-xs rounded-full bg-muted p-ds-xs" data-oid="1389a84c4c">
               <button type="button" aria-pressed={cur === "INR"} onClick={() => setCur("INR")} className="flex-1 rounded-full py-ds-sm type-label text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm" data-oid="e01c7657fa">INR</button>
               <button type="button" aria-pressed={cur === "PHP"} onClick={() => setCur("PHP")} className="flex-1 rounded-full py-ds-sm type-label text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm" data-oid="b894c88a8c">PHP</button>
               <button type="button" aria-pressed={cur === "GBP"} onClick={() => setCur("GBP")} className="flex-1 rounded-full py-ds-sm type-label text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm" data-oid="7aedf7c4ab">GBP</button>
+              <button type="button" aria-pressed={cur === "MXN"} onClick={() => setCur("MXN")} className="flex-1 rounded-full py-ds-sm type-label text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm" data-oid="1980d66276">MXN</button>
+              <button type="button" aria-pressed={cur === "NGN"} onClick={() => setCur("NGN")} className="flex-1 rounded-full py-ds-sm type-label text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm" data-oid="0d5c368e91">NGN</button>
             </div>
             <p className="mt-ds-md flex items-center justify-between type-caption text-muted-foreground" data-oid="b4e045a43c"><span className="flex items-center gap-ds-xs" data-oid="f7b6337d97"><Landmark className="h-3.5 w-3.5" data-oid="122944bad8" />From RBC chequing</span><span data-oid="caf8f0b2b1">Fee $1.20 · arrives today</span></p>
             <button type="button" className="ds-button ds-button-primary mt-ds-lg min-h-[48px] w-full text-[15px]" data-oid="d1e219be0a">Approve payment</button>
