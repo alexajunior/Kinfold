@@ -1,1 +1,1 @@
-# FamilyCFO
+# Kinfold - Your personal CFO
