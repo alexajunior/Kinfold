@@ -18,7 +18,7 @@ import path from "path"
 export default defineConfig({
   // Absolute so the router basename and asset URLs resolve on deep links.
   // Publish and HTML export pass their own base.
-  base: "/",
+  base: "/Kinfold/",
   plugins: [react(), tailwindcss(), mercuryViewportPlugin()],
   resolve: {
     alias: {
