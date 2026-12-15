@@ -107,14 +107,14 @@ export function ConnectedSources() {
           <h3 className="mt-ds-sm type-heading text-foreground" data-oid="b7ff72b5df">Connect your real inbox and calendar</h3>
           <p className="mt-ds-sm type-body text-muted-foreground" data-oid="747e685fa1">Kinfold scans your newest emails and the next 60 days of calendar events for bills, amounts and due dates. Read-only. Nothing is paid without you.</p>
         </div>
-        <button type="button" onClick={doScan} disabled={scanning} className="ds-button ds-button-secondary flex items-center gap-ds-sm" data-oid="fdd11747ad" data-oid-text-editable="false" data-oid-text-source="expression:ef98d5c2ac83|text">
+        <button type="button" onClick={doScan} disabled={scanning} className="ds-button ds-button-secondary flex items-center gap-ds-sm" data-oid="fdd11747ad" data-oid-text-editable="false" data-oid-text-source="expression:ab75c967e9f5|text">
           {scanning ? <Loader2 className="h-4 w-4 animate-spin" data-oid="1f0c009816" /> : <RefreshCw className="h-4 w-4" data-oid="e5342b0bf1" />}
           Scan again
         </button>
       </div>
 
       <div className="mt-ds-xl grid gap-ds-md lg:grid-cols-3" data-oid="b62add3e04">
-        <div className="flex flex-col rounded-lg border border-border bg-secondary p-ds-lg" data-oid="f939d94faf" data-oid-text-editable="false" data-oid-text-source="element:div|expression:d5ec8957fdfa|expression:389914530e14">
+        <div className="flex flex-col rounded-lg border border-border bg-secondary p-ds-lg" data-oid="f939d94faf" data-oid-text-editable="false" data-oid-text-source="element:div|expression:01222b1b7caf|expression:154e38f86901">
           <div className="flex items-center gap-ds-md" data-oid="da2972c253">
             <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary" data-oid="9c5380b6c3"><Inbox className="h-5 w-5" data-oid="ecdd483acd" /></span>
             <div data-oid="9ada6924b0">
@@ -137,7 +137,7 @@ export function ConnectedSources() {
           {mail.error && <p className="mt-ds-sm type-caption text-destructive" data-oid="f708c9bad4">{mail.error}</p>}
         </div>
 
-        <div className="flex flex-col rounded-lg border border-border bg-secondary p-ds-lg" data-oid="13adfed433" data-oid-text-editable="false" data-oid-text-source="element:div|expression:c697792675a4|expression:e1ee42f87d69">
+        <div className="flex flex-col rounded-lg border border-border bg-secondary p-ds-lg" data-oid="13adfed433" data-oid-text-editable="false" data-oid-text-source="element:div|expression:4e9240e22d90|expression:ea6bd0625416">
           <div className="flex items-center gap-ds-md" data-oid="2f245c6e43">
             <span className="flex h-10 w-10 items-center justify-center rounded-md bg-accent text-accent-foreground" data-oid="f0d3b66e80"><CalendarDays className="h-5 w-5" data-oid="8076ebc8e3" /></span>
             <div data-oid="70cbd07852">
@@ -169,8 +169,8 @@ export function ConnectedSources() {
         </div>
       </div>
 
-      <div className="mt-ds-xl" data-oid="86705284b7" data-oid-text-editable="false" data-oid-text-source="element:div|expression:052cf31b8fee|expression:466a4a675d6f">
-        <div className="flex flex-wrap items-center justify-between gap-ds-sm" data-oid="b4cc87049f" data-oid-text-editable="false" data-oid-text-source="element:h4|expression:6912c1d7e357">
+      <div className="mt-ds-xl" data-oid="86705284b7" data-oid-text-editable="false" data-oid-text-source="element:div|expression:530fa4b14d21|expression:51252ca60176">
+        <div className="flex flex-wrap items-center justify-between gap-ds-sm" data-oid="b4cc87049f" data-oid-text-editable="false" data-oid-text-source="element:h4|expression:05716d0812f5">
           <h4 className="flex items-center gap-ds-sm type-label text-foreground" data-oid="0610b5b801"><ScanSearch className="h-4 w-4 text-primary" data-oid="866dca4358" />Detected bills</h4>
           {scan.sample ? (
             <span className="rounded-full bg-warning/15 px-ds-md py-ds-xs type-caption text-foreground" data-oid="5ee270920c">Sample data · connect an account to scan your own</span>
@@ -185,14 +185,14 @@ export function ConnectedSources() {
         ) : (
           <ul className="mt-ds-md flex flex-col gap-ds-sm" data-oid="66ddd097d7">
             {scan.bills.map((bill, index) => (
-              <li key={bill.id} data-index={index} className="flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md" data-oid="d13f772a1b" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:div|element:p|element:div|expression:624e8024767a">
+              <li key={bill.id} data-index={index} className="flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md" data-oid="d13f772a1b" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:div|element:p|element:div|expression:d5de64a7919f">
                 <span className="flex h-11 w-28 shrink-0 items-center justify-center rounded-md bg-muted type-caption text-muted-foreground" data-oid="2a4ea003b8" data-oid-shared="true" data-oid-instance-targetable="true">{bill.source}</span>
                 <div className="min-w-0 flex-1" data-oid="596c0898e7" data-oid-shared="true" data-oid-instance-targetable="true">
                   <p className="truncate type-label text-foreground" data-oid="889c6b1fe5" data-oid-shared="true" data-oid-instance-targetable="true">{bill.title}</p>
                   <p className="truncate type-caption text-muted-foreground" data-oid="06f2860081" data-oid-shared="true" data-oid-instance-targetable="true">{bill.detail}</p>
                 </div>
                 <p className="w-28 type-caption text-muted-foreground" data-oid="3e59189beb" data-oid-shared="true" data-oid-instance-targetable="true">{fmtDate(bill.due)}</p>
-                <div className="w-40 text-right" data-oid="51f952583c" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:p|expression:0af7b485b760">
+                <div className="w-40 text-right" data-oid="51f952583c" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:p|expression:c8bfcf8a88a0">
                   <p className="font-display text-[18px] font-extrabold tabular-nums text-foreground" data-oid="3deb1ca3d8" data-oid-shared="true" data-oid-instance-targetable="true">{bill.amount ? formatMoney(bill.amount.value, bill.amount.code) : "Amount unclear"}</p>
                   {bill.amount && bill.amount.code !== home && <p className="type-caption tabular-nums text-muted-foreground" data-oid="7dcbafbdc5" data-oid-shared="true">{`≈ ${formatMoney(convert(bill.amount.value, bill.amount.code, home), home)}`}</p>}
                 </div>
