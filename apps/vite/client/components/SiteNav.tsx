@@ -1,6 +1,6 @@
 export function SiteNav() {
   return (
-    <header className="sticky top-0 z-50 px-ds-lg pt-ds-md" data-oid="77dddddef0" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <header className="sticky top-0 z-50 px-ds-lg pt-ds-md" data-oid="77dddddef0" data-oid-component-root="true">
       <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-card bg-card px-ds-lg py-ds-sm shadow-lg shadow-foreground/5 backdrop-blur-2xl" data-oid="36b8b02730">
         <a href="#top" className="flex items-center gap-ds-sm" data-oid="2e916f5e11">
           <span className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-primary" data-oid="3f69312386">

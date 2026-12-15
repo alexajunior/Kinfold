@@ -2,7 +2,7 @@ import { BellOff, CreditCard, Globe2, Layers } from "lucide-react"
 
 export function ProblemSection() {
   return (
-    <section id="problem" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="42b79393c1" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="problem" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="42b79393c1" data-oid-component-root="true">
       <div className="grid gap-ds-2xl lg:grid-cols-12" data-oid="5de96a816f">
         <div className="lg:col-span-5 lg:sticky lg:top-[120px] lg:self-start" data-oid="ad8701e69b">
           <p className="type-label text-primary" data-oid="04bf969b2a">The problem</p>

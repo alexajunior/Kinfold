@@ -61,7 +61,7 @@ export function DashboardSection() {
     })
 
   return (
-    <section id="dashboard" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="445194c4dc" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="dashboard" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="445194c4dc" data-oid-component-root="true">
       <div className="flex flex-wrap items-end justify-between gap-ds-lg" data-oid="857e3ad089">
         <div className="max-w-2xl" data-oid="12e5f82873">
           <p className="type-label text-primary" data-oid="948e8c578d">One dashboard</p>
@@ -116,16 +116,16 @@ export function DashboardSection() {
               const isPaid = paid.has(bill.id)
               const shown = inHome ? money(convert(bill.amount, bill.currency, home), home) : money(bill.amount, bill.currency)
               return (
-                <li key={bill.id} data-index={index} data-paid={isPaid} className="group flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md transition-colors data-[paid=true]:bg-accent/60" data-oid="da621a5946" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <span className="flex h-11 w-20 shrink-0 items-center justify-center rounded-md bg-muted type-caption font-medium text-muted-foreground group-data-[paid=true]:bg-accent group-data-[paid=true]:text-accent-foreground" data-oid="88e839b7d5" data-oid-shared="true" data-oid-instance-targetable="true">{bill.currency}</span>
-                  <div className="min-w-0 flex-1" data-oid="01d4a7b250" data-oid-shared="true" data-oid-instance-targetable="true">
-                    <p className="type-label text-foreground" data-oid="8e919ab8a6" data-oid-shared="true" data-oid-instance-targetable="true">{bill.payee}</p>
-                    <p className="truncate type-caption text-muted-foreground" data-oid="b86e783131" data-oid-shared="true" data-oid-instance-targetable="true">{bill.detail}</p>
+                <li key={bill.id} data-index={index} data-paid={isPaid} className="group flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md transition-colors data-[paid=true]:bg-accent/60" data-oid="da621a5946" data-oid-shared="true">
+                  <span className="flex h-11 w-20 shrink-0 items-center justify-center rounded-md bg-muted type-caption font-medium text-muted-foreground group-data-[paid=true]:bg-accent group-data-[paid=true]:text-accent-foreground" data-oid="88e839b7d5" data-oid-shared="true">{bill.currency}</span>
+                  <div className="min-w-0 flex-1" data-oid="01d4a7b250" data-oid-shared="true">
+                    <p className="type-label text-foreground" data-oid="8e919ab8a6" data-oid-shared="true">{bill.payee}</p>
+                    <p className="truncate type-caption text-muted-foreground" data-oid="b86e783131" data-oid-shared="true">{bill.detail}</p>
                   </div>
-                  <p className="hidden items-center gap-ds-xs type-caption text-muted-foreground md:flex" data-oid="dfc3071e31" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false"><Icon className="h-3.5 w-3.5" />{bill.source}</p>
-                  <p className="hidden w-24 items-center gap-ds-xs type-caption text-muted-foreground sm:flex" data-oid="b4eddc0860" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false"><CalendarClock className="h-3.5 w-3.5" data-oid="b9e7bd9dd8" data-oid-shared="true" data-oid-instance-targetable="true" />{bill.due}</p>
-                  <p className="w-28 text-right type-label text-foreground" data-oid="bf43a3ccba" data-oid-shared="true" data-oid-instance-targetable="true">{shown}</p>
-                  <button type="button" aria-pressed={isPaid} onClick={() => togglePaid(bill.id)} className="ds-button ds-button-primary w-[92px] aria-pressed:bg-accent aria-pressed:text-accent-foreground" data-oid="d509bbf55a" data-oid-shared="true" data-oid-instance-targetable="true">
+                  <p className="hidden items-center gap-ds-xs type-caption text-muted-foreground md:flex" data-oid="dfc3071e31" data-oid-shared="true" data-oid-text-editable="false"><Icon className="h-3.5 w-3.5" />{bill.source}</p>
+                  <p className="hidden w-24 items-center gap-ds-xs type-caption text-muted-foreground sm:flex" data-oid="b4eddc0860" data-oid-shared="true" data-oid-text-editable="false"><CalendarClock className="h-3.5 w-3.5" data-oid="b9e7bd9dd8" data-oid-shared="true" />{bill.due}</p>
+                  <p className="w-28 text-right type-label text-foreground" data-oid="bf43a3ccba" data-oid-shared="true">{shown}</p>
+                  <button type="button" aria-pressed={isPaid} onClick={() => togglePaid(bill.id)} className="ds-button ds-button-primary w-[92px] aria-pressed:bg-accent aria-pressed:text-accent-foreground" data-oid="d509bbf55a" data-oid-shared="true">
                     {isPaid ? "Paid" : "Pay"}
                   </button>
                 </li>

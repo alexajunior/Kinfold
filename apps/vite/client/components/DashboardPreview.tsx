@@ -2,7 +2,7 @@ import { CheckCircle2, CreditCard, GraduationCap, Home, MessageCircle, Mail, Zap
 
 export function DashboardPreview() {
   return (
-    <div className="relative" data-oid="dd4025f7e3" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <div className="relative" data-oid="dd4025f7e3" data-oid-component-root="true">
       <div className="rounded-xl border border-card bg-card p-ds-lg shadow-2xl shadow-primary/10 backdrop-blur-2xl" data-oid="3f760730e8">
         <div className="flex items-start justify-between" data-oid="3b49b2922d">
           <div data-oid="2471bec7c4">

@@ -6,7 +6,7 @@ export function CtaFooter() {
   const [joined, setJoined] = useState(false)
 
   return (
-    <footer id="cta" className="mx-auto max-w-7xl px-ds-lg pb-ds-2xl pt-ds-3xl" data-oid="85a08bc25b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <footer id="cta" className="mx-auto max-w-7xl px-ds-lg pb-ds-2xl pt-ds-3xl" data-oid="85a08bc25b" data-oid-component-root="true">
       <div className="relative overflow-hidden rounded-xl bg-primary p-ds-xl text-primary-foreground shadow-2xl shadow-primary/30 lg:p-ds-3xl" data-oid="a6156f5423">
         <div className="pointer-events-none absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full bg-ring/50 blur-[90px]" data-oid="aeec45da42" />
         <div className="relative grid items-end gap-ds-2xl lg:grid-cols-12" data-oid="1289784ad7">

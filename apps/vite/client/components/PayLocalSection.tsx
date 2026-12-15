@@ -12,7 +12,7 @@ export function PayLocalSection() {
   const sendLabel = `You send (${from})`
 
   return (
-    <section id="pay" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="d4dfa80b67" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="pay" className="mx-auto max-w-7xl px-ds-lg py-ds-3xl" data-oid="d4dfa80b67" data-oid-component-root="true">
       <div className="grid items-center gap-ds-3xl rounded-xl border border-card bg-card p-ds-xl shadow-2xl shadow-foreground/5 backdrop-blur-2xl lg:grid-cols-12 lg:p-ds-3xl" data-oid="2a703eb5e9">
         <div className="lg:col-span-6" data-oid="f8a0f35b0c">
           <p className="type-label text-primary" data-oid="97704b092e">Pay like a local</p>

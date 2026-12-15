@@ -9,7 +9,7 @@ import { CtaFooter } from "../components/CtaFooter"
 
 export default function Index() {
   return (
-    <main className="relative isolate min-h-screen bg-background" data-oid="15ae4ae5b9" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <main className="relative isolate min-h-screen bg-background" data-oid="15ae4ae5b9" data-oid-component-root="true">
       <Backdrop />
       <SiteNav />
       <HeroSection />

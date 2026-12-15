@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react"
-import { CalendarDays, ExternalLink, Inbox, Landmark, Loader2, Mail, MessageCircle, RefreshCw, ScanSearch } from "lucide-react"
+import { CalendarDays, ExternalLink, Inbox, Landmark, Loader2, Mail, MessageCircle, RefreshCw, ScanSearch, Trash2 } from "lucide-react"
+import { removeBill, useAddedBills } from "../lib/billStore"
 import { run, useConnection } from "../lib/mercury-connect"
 import { findAmount, findDueDate, looksLikeBill, type DetectedBill } from "../lib/billDetect"
 import { convert, formatMoney } from "../lib/currencies"
@@ -26,6 +27,7 @@ export function ConnectedSources() {
   const mail = useConnection("mail.read")
   const cal = useConnection("calendar.read")
   const [home] = useState("CAD")
+  const addedBills = useAddedBills()
   const [scanning, setScanning] = useState(false)
   const [scanError, setScanError] = useState<string | null>(null)
   const [scan, setScan] = useState<ScanState>({ bills: SAMPLE_BILLS, sample: true, scannedMail: 0, scannedEvents: 0, fetchedAt: null })
@@ -99,8 +101,14 @@ export function ConnectedSources() {
     doScan()
   }, [mailKey, calKey, doScan])
 
+  const addedIds = new Set(addedBills.map((b) => b.id))
+  const showSample = scan.sample && addedBills.length === 0
+  const allBills = [...addedBills, ...(scan.sample ? (showSample ? SAMPLE_BILLS : []) : scan.bills)].sort(
+    (a, b) => (a.due?.getTime() ?? Infinity) - (b.due?.getTime() ?? Infinity),
+  )
+
   return (
-    <div className="mt-ds-3xl rounded-xl border border-card bg-card p-ds-lg shadow-2xl shadow-primary/10 backdrop-blur-2xl lg:p-ds-xl" data-oid="f9cb243f8f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <div className="mt-ds-3xl rounded-xl border border-card bg-card p-ds-lg shadow-2xl shadow-primary/10 backdrop-blur-2xl lg:p-ds-xl" data-oid="f9cb243f8f" data-oid-component-root="true">
       <div className="flex flex-wrap items-end justify-between gap-ds-md" data-oid="6f7f343437">
         <div className="max-w-2xl" data-oid="70ae872ba5">
           <p className="type-label text-primary" data-oid="be89ed65bf">Live connections</p>
@@ -160,43 +168,46 @@ export function ConnectedSources() {
         </div>
 
         <div className="flex flex-col rounded-lg border border-dashed border-border bg-muted/50 p-ds-lg" data-oid="4605a727dc">
-          <h4 className="type-label text-foreground" data-oid="f6795554d6">Coming soon</h4>
+          <h4 className="type-label text-foreground" data-oid="f6795554d6">Added by you</h4>
           <ul className="mt-ds-sm flex flex-col gap-ds-sm" data-oid="546ab35f99">
-            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="831b7a69cd"><Mail className="h-4 w-4" data-oid="70884df692" />Gmail inbox. For now, connect Google Calendar.</li>
-            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="a9c85913fa"><MessageCircle className="h-4 w-4" data-oid="f953c7dcd8" />WhatsApp family chats</li>
-            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="b2dde8f33a"><Landmark className="h-4 w-4" data-oid="9ee7200595" />Bank and card feeds</li>
+            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="831b7a69cd"><Mail className="h-4 w-4" data-oid="70884df692" />Gmail emails, pasted in</li>
+            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="a9c85913fa"><MessageCircle className="h-4 w-4" data-oid="f953c7dcd8" />WhatsApp chat exports and SMS</li>
+            <li className="flex items-center gap-ds-sm type-caption text-muted-foreground" data-oid="b2dde8f33a"><Landmark className="h-4 w-4" data-oid="9ee7200595" />Cards and scanned paper bills</li>
           </ul>
+          <p className="mt-auto pt-ds-md type-caption text-foreground" data-oid="c54d875005">{`${addedBills.length} bill${addedBills.length === 1 ? "" : "s"} saved on this device`}</p>
         </div>
       </div>
 
-      <div className="mt-ds-xl" data-oid="86705284b7" data-oid-text-editable="false" data-oid-text-source="element:div|expression:530fa4b14d21|expression:51252ca60176">
-        <div className="flex flex-wrap items-center justify-between gap-ds-sm" data-oid="b4cc87049f" data-oid-text-editable="false" data-oid-text-source="element:h4|expression:05716d0812f5">
+      <div className="mt-ds-xl" data-oid="86705284b7" data-oid-text-editable="false" data-oid-text-source="element:div|expression:530fa4b14d21|expression:2cfa96fc00e3">
+        <div className="flex flex-wrap items-center justify-between gap-ds-sm" data-oid="b4cc87049f" data-oid-text-editable="false" data-oid-text-source="element:h4|expression:b27ab3f7ea3c">
           <h4 className="flex items-center gap-ds-sm type-label text-foreground" data-oid="0610b5b801"><ScanSearch className="h-4 w-4 text-primary" data-oid="866dca4358" />Detected bills</h4>
-          {scan.sample ? (
+          {showSample ? (
             <span className="rounded-full bg-warning/15 px-ds-md py-ds-xs type-caption text-foreground" data-oid="5ee270920c">Sample data · connect an account to scan your own</span>
           ) : (
-            <p className="type-caption text-muted-foreground" data-oid="0606b9dcc7">{`Scanned ${scan.scannedMail} emails and ${scan.scannedEvents} events · ${scan.bills.length} possible bills`}</p>
+            <p className="type-caption text-muted-foreground" data-oid="0606b9dcc7">{scan.sample ? `${addedBills.length} added by you` : `Scanned ${scan.scannedMail} emails and ${scan.scannedEvents} events · ${allBills.length} bills`}</p>
           )}
         </div>
         {scanError && <p className="mt-ds-sm type-caption text-destructive" data-oid="586559efd6">{scanError}</p>}
 
-        {scan.bills.length === 0 && !scan.sample ? (
+        {allBills.length === 0 ? (
           <p className="mt-ds-md rounded-lg border border-border bg-secondary p-ds-lg type-body text-muted-foreground" data-oid="9540f65225">No bills found in your latest emails or upcoming events. Try adding a calendar reminder like “Pay rent ₹25,000” and scan again.</p>
         ) : (
           <ul className="mt-ds-md flex flex-col gap-ds-sm" data-oid="66ddd097d7">
-            {scan.bills.map((bill, index) => (
-              <li key={bill.id} data-index={index} className="flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md" data-oid="d13f772a1b" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:div|element:p|element:div|expression:d5de64a7919f">
-                <span className="flex h-11 w-28 shrink-0 items-center justify-center rounded-md bg-muted type-caption text-muted-foreground" data-oid="2a4ea003b8" data-oid-shared="true" data-oid-instance-targetable="true">{bill.source}</span>
-                <div className="min-w-0 flex-1" data-oid="596c0898e7" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <p className="truncate type-label text-foreground" data-oid="889c6b1fe5" data-oid-shared="true" data-oid-instance-targetable="true">{bill.title}</p>
-                  <p className="truncate type-caption text-muted-foreground" data-oid="06f2860081" data-oid-shared="true" data-oid-instance-targetable="true">{bill.detail}</p>
+            {allBills.map((bill, index) => (
+              <li key={bill.id} data-index={index} className="flex items-center gap-ds-md rounded-lg border border-border bg-secondary p-ds-md" data-oid="d13f772a1b" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:div|element:p|element:div|expression:3ad4036628af">
+                <span className="flex h-11 w-28 shrink-0 items-center justify-center rounded-md bg-muted type-caption text-muted-foreground" data-oid="2a4ea003b8" data-oid-shared="true">{bill.source}</span>
+                <div className="min-w-0 flex-1" data-oid="596c0898e7" data-oid-shared="true">
+                  <p className="truncate type-label text-foreground" data-oid="889c6b1fe5" data-oid-shared="true">{bill.title}</p>
+                  <p className="truncate type-caption text-muted-foreground" data-oid="06f2860081" data-oid-shared="true">{bill.detail}</p>
                 </div>
-                <p className="w-28 type-caption text-muted-foreground" data-oid="3e59189beb" data-oid-shared="true" data-oid-instance-targetable="true">{fmtDate(bill.due)}</p>
-                <div className="w-40 text-right" data-oid="51f952583c" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:p|expression:c8bfcf8a88a0">
-                  <p className="font-display text-[18px] font-extrabold tabular-nums text-foreground" data-oid="3deb1ca3d8" data-oid-shared="true" data-oid-instance-targetable="true">{bill.amount ? formatMoney(bill.amount.value, bill.amount.code) : "Amount unclear"}</p>
+                <p className="w-28 type-caption text-muted-foreground" data-oid="3e59189beb" data-oid-shared="true">{fmtDate(bill.due)}</p>
+                <div className="w-40 text-right" data-oid="51f952583c" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="element:p|expression:c8bfcf8a88a0">
+                  <p className="font-display text-[18px] font-extrabold tabular-nums text-foreground" data-oid="3deb1ca3d8" data-oid-shared="true">{bill.amount ? formatMoney(bill.amount.value, bill.amount.code) : "Amount unclear"}</p>
                   {bill.amount && bill.amount.code !== home && <p className="type-caption tabular-nums text-muted-foreground" data-oid="7dcbafbdc5" data-oid-shared="true">{`≈ ${formatMoney(convert(bill.amount.value, bill.amount.code, home), home)}`}</p>}
                 </div>
-                {bill.link ? (
+                {addedIds.has(bill.id) ? (
+                  <button type="button" onClick={() => removeBill(bill.id)} aria-label={`Remove ${bill.title}`} className="ds-button ds-button-secondary flex items-center gap-ds-xs" data-oid="d0fecdc0f4" data-oid-shared="true"><Trash2 className="h-3.5 w-3.5" data-oid="04c936017b" data-oid-shared="true" />Remove</button>
+                ) : bill.link ? (
                   <a href={bill.link} target="_blank" rel="noreferrer" className="ds-button ds-button-secondary flex items-center gap-ds-xs" data-oid="108939d717" data-oid-shared="true">Open<ExternalLink className="h-3.5 w-3.5" data-oid="0976ca5698" data-oid-shared="true" /></a>
                 ) : (
                   <button type="button" className="ds-button ds-button-primary" data-oid="67a8ee3329" data-oid-shared="true">Review</button>

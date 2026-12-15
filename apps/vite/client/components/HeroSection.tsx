@@ -3,7 +3,7 @@ import { DashboardPreview } from "./DashboardPreview"
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative mx-auto grid max-w-7xl items-center gap-ds-3xl px-ds-lg pb-ds-3xl pt-[96px] lg:grid-cols-12" data-oid="7ff9250d3b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="top" className="relative mx-auto grid max-w-7xl items-center gap-ds-3xl px-ds-lg pb-ds-3xl pt-[96px] lg:grid-cols-12" data-oid="7ff9250d3b" data-oid-component-root="true">
       <div className="lg:col-span-6" data-oid="b999a4c69a">
         <p className="inline-flex items-center gap-ds-sm rounded-full border border-card bg-secondary px-ds-md py-ds-xs type-label text-primary backdrop-blur-xl" data-oid="de202bb9b5">
           <span className="h-2 w-2 rounded-full bg-primary" data-oid="cee6f8ddad" />
