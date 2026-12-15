@@ -4,7 +4,7 @@ AI Cfo for families living apart - Do you have More than two credit cards, have 
 
 This platform was built because there is no one single app that consolidate all what you have to pay, maybe you have to pay children school fees, light bills, etc, this tool help you see it on one dashboard.
 
-Families living apart can be brought together as one through this platform where everyone can see and verify and near payment to be made.
+Families living apart can be brought together as one through this platform where everyone can see and verify any near to deadline payments to be made.
 
 # How this tool was built
 
