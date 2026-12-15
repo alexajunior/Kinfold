@@ -46,7 +46,7 @@ export function CurrencyPicker({ value, onChange, label, align = "left" }: Props
   }
 
   return (
-    <div ref={rootRef} className="relative" data-oid="8a6ff24a4a" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:button|expression:5bf3af7c860b">
+    <div ref={rootRef} className="relative" data-oid="8a6ff24a4a" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:button|expression:dfcfe8536a00">
       <button
         type="button"
         aria-haspopup="listbox"
@@ -75,7 +75,7 @@ export function CurrencyPicker({ value, onChange, label, align = "left" }: Props
               className="w-full bg-transparent type-label text-foreground outline-none placeholder:text-muted-foreground" data-oid="2fb7ee8e3a" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-attr-dynamic="placeholder"
             />
           </div>
-          <ul role="listbox" aria-label={label} className="ds-listbox mt-ds-sm max-h-72 overflow-y-auto" data-oid="e2adb64e03" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="expression:6713e4a98ba3|expression:5bfd8ed0e24a">
+          <ul role="listbox" aria-label={label} className="ds-listbox mt-ds-sm max-h-72 overflow-y-auto" data-oid="e2adb64e03" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="expression:6574086fd51b|expression:1ddacddd8864">
             {filtered.map((c, index) => (
               <li
                 key={c.code}
@@ -90,7 +90,7 @@ export function CurrencyPicker({ value, onChange, label, align = "left" }: Props
                   }
                 }}
                 tabIndex={0}
-                className="ds-listbox-option flex cursor-pointer items-center gap-ds-sm" data-oid="db601cbb45" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:span|element:span|expression:a6bcbb967d3a"
+                className="ds-listbox-option flex cursor-pointer items-center gap-ds-sm" data-oid="db601cbb45" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="element:span|element:span|element:span|expression:eb829b2b404d"
               >
                 <span className="w-10 shrink-0 type-label text-foreground" data-oid="9dfec3cb97" data-oid-shared="true">{c.code}</span>
                 <span className="min-w-0 flex-1 truncate type-caption text-muted-foreground" data-oid="8f53401b6e" data-oid-shared="true">{c.name}</span>

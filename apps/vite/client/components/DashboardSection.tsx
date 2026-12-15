@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { AlertTriangle, CalendarClock, CheckCircle2, Mail, MessageCircle, Smartphone, Sparkles } from "lucide-react"
 import { CurrencyPicker } from "./CurrencyPicker"
-import { convert, formatMoney } from "../lib/currencies"
+import { convert, formatMoney, ratesStatusLabel, useLiveRates } from "../lib/currencies"
 
 type Household = "all" | "toronto" | "delhi" | "manila"
 type Source = "Gmail" | "WhatsApp" | "SMS"
@@ -43,6 +43,7 @@ export function DashboardSection() {
   const [household, setHousehold] = useState<Household>("all")
   const [inHome, setInHome] = useState(false)
   const [home, setHome] = useState("CAD")
+  const rates = useLiveRates()
   const [paid, setPaid] = useState<Set<string>>(() => new Set(BILLS.filter((b) => b.paid).map((b) => b.id)))
 
   const visible = useMemo(() => BILLS.filter((b) => household === "all" || b.household === household), [household])
@@ -94,6 +95,7 @@ export function DashboardSection() {
             <p className="type-caption uppercase text-muted-foreground" data-oid="f670498977">Outstanding</p>
             <p className="mt-ds-sm font-display text-[40px] font-extrabold leading-none tracking-[-0.035em] text-foreground" data-oid="99a6627d7b">{money(totalCad, home)}</p>
             <p className="mt-ds-sm type-caption text-muted-foreground" data-oid="edd9b41303">{`${outstanding.length} bills, converted to ${home} at today's rate`}</p>
+            <p className="mt-ds-xs type-caption text-muted-foreground" data-oid="f79d309127">{ratesStatusLabel(rates)}</p>
           </div>
           <div className="rounded-lg border border-border bg-secondary p-ds-lg" data-oid="f6a408c12b">
             <p className="type-caption uppercase text-muted-foreground" data-oid="4f7994db6d">Due within 7 days</p>

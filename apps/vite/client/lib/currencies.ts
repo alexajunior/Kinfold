@@ -1,4 +1,6 @@
-// Indicative units per 1 USD for every active ISO 4217 currency (demo data, not live rates).
+import { useSyncExternalStore } from "react"
+
+// Units per 1 USD. Seeded with indicative fallback values, then overwritten by live rates on load.
 export const USD_RATES: Record<string, number> = {
   AED: 3.67, AFN: 66, ALL: 83, AMD: 387, ANG: 1.79, AOA: 915, ARS: 1450, AUD: 1.52, AWG: 1.79, AZN: 1.7,
   BAM: 1.67, BBD: 2, BDT: 122, BGN: 1.67, BHD: 0.376, BIF: 2950, BMD: 1, BND: 1.3, BOB: 6.91, BRL: 5.35,
@@ -52,6 +54,85 @@ export function formatMoney(value: number, code: string) {
   } catch {
     return `${code} ${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
   }
+}
+
+// ---- Live rates -------------------------------------------------------------
+export type RatesState = { status: "loading" | "live" | "fallback"; updatedAt: Date | null; source: string }
+
+let state: RatesState = { status: "loading", updatedAt: null, source: "" }
+const listeners = new Set<() => void>()
+let started = false
+
+function setState(next: RatesState) {
+  state = next
+  listeners.forEach((l) => l())
+}
+
+function applyRates(rates: Record<string, unknown>) {
+  let count = 0
+  for (const [code, value] of Object.entries(rates)) {
+    const upper = code.toUpperCase()
+    if (upper in USD_RATES && typeof value === "number" && value > 0) {
+      USD_RATES[upper] = value
+      count++
+    }
+  }
+  return count
+}
+
+async function fetchPrimary() {
+  const res = await fetch("https://open.er-api.com/v6/latest/USD")
+  if (!res.ok) throw new Error("primary failed")
+  const data = await res.json()
+  if (data.result !== "success" || !data.rates) throw new Error("primary bad payload")
+  if (applyRates(data.rates) < 20) throw new Error("primary too few")
+  const updatedAt = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000) : new Date()
+  return { updatedAt, source: "ExchangeRate-API" }
+}
+
+async function fetchSecondary() {
+  const res = await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json")
+  if (!res.ok) throw new Error("secondary failed")
+  const data = await res.json()
+  if (!data.usd || applyRates(data.usd) < 20) throw new Error("secondary bad payload")
+  return { updatedAt: data.date ? new Date(data.date) : new Date(), source: "currency-api" }
+}
+
+async function loadRates() {
+  try {
+    const r = await fetchPrimary()
+    setState({ status: "live", ...r })
+  } catch {
+    try {
+      const r = await fetchSecondary()
+      setState({ status: "live", ...r })
+    } catch {
+      if (state.status !== "live") setState({ status: "fallback", updatedAt: null, source: "" })
+    }
+  }
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  if (!started && typeof window !== "undefined") {
+    started = true
+    loadRates()
+    window.setInterval(loadRates, 30 * 60 * 1000)
+  }
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export function useLiveRates() {
+  return useSyncExternalStore(subscribe, () => state, () => state)
+}
+
+export function ratesStatusLabel(s: RatesState) {
+  if (s.status === "loading") return "Fetching live rates…"
+  if (s.status === "fallback") return "Live rates unavailable · showing indicative rates"
+  const when = s.updatedAt ? s.updatedAt.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "just now"
+  return `Live rate · updated ${when}`
 }
 
 export function rateLabel(from: string, to: string) {

@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { ArrowDown, BadgeCheck, Landmark } from "lucide-react"
 import { CurrencyPicker } from "./CurrencyPicker"
-import { CURRENCIES, convert, formatMoney, rateLabel } from "../lib/currencies"
+import { CURRENCIES, convert, formatMoney, rateLabel, ratesStatusLabel, useLiveRates } from "../lib/currencies"
 
 export function PayLocalSection() {
+  const rates = useLiveRates()
   const [cur, setCur] = useState("INR")
   const [from, setFrom] = useState("CAD")
   const [cad, setCad] = useState(800)
@@ -44,6 +45,7 @@ export function PayLocalSection() {
               </div>
               <output className="mt-ds-xs block font-display text-[34px] font-extrabold tabular-nums tracking-[-0.03em] text-accent-foreground" data-oid="efedc99bbf">{formatMoney(received, cur)}</output>
               <p className="mt-ds-xs type-caption text-accent-foreground" data-oid="2bf016ae19">{rateLabel(from, cur)}</p>
+              <p className="mt-ds-xs flex items-center gap-ds-xs type-caption text-accent-foreground" data-status={rates.status} data-oid="8057af49e6" data-oid-text-editable="false" data-oid-text-source="element:span|expression:1cef39ab5079"><span className="h-2 w-2 rounded-full bg-warning data-[live=true]:bg-success" data-live={rates.status === "live"} data-oid="ffbda988b2" />{ratesStatusLabel(rates)}</p>
             </div>
             <p className="mt-ds-md type-caption text-muted-foreground" data-oid="2c23f8a3ac">{`Popular · ${CURRENCIES.length} currencies available`}</p>
             <div className="mt-ds-xs flex gap-ds-xs rounded-full bg-muted p-ds-xs" data-oid="1389a84c4c">
