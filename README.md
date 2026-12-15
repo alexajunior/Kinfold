@@ -1,3 +1,2 @@
-# FamilyCFO
-
+# Your personal finance officer
 
